@@ -9,6 +9,8 @@ import org.apache.hadoop.fs.FileSystem;
 
 
 ParquetReader reader = new ParquetReader(FileSystem.get(new Configuration()));
+// or (equivalent)
+ParquetReader reader = ParquetReader.getDefault();
 ```
 
 2. Read a Parquet directory
