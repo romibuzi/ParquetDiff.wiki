@@ -71,7 +71,7 @@ A single ParquetSchemaDiff is returned.
 
 #### Read from S3
 
-Configure ParquetReader with S3A, it requires org.apache.hadoop:hadoop-aws to be on the classpath.
+Configure ParquetReader with S3A, it requires [org.apache.hadoop:hadoop-aws](https://mvnrepository.com/artifact/org.apache.hadoop/hadoop-aws) to be on the classpath.
 
 ```java
 import io.github.romibuzi.parquetdiff.ParquetReader;
