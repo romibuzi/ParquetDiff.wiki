@@ -54,17 +54,36 @@ System.out.println(firstDiff.getRepetitionDiffs());
 
 ### Alternate Use Cases
 
-Read a single Parquet file
+#### Read a single Parquet file
 
 ```java
 ParquetDetails file = reader.readParquetFile("my_file.parquet");
 ParquetDetails other = reader.readParquetFile("my_other_file.parquet");
 ```
 
-Compare two Parquet files
+#### Compare two Parquet files
 
 ```java
 Optional<ParquetSchemaDiff> diff = ParquetComparator.findSchemasDifferences(file, other);
 ```
 
 A single ParquetSchemaDiff is returned.
+
+#### Read from S3
+
+Configure ParquetReader with S3A, it requires org.apache.hadoop:hadoop-aws to be on the classpath.
+
+```java
+import io.github.romibuzi.parquetdiff.ParquetReader;
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.FileSystem;
+import java.net.URI;
+
+Configuration conf = new Configuration();
+conf.set("fs.s3a.access.key", "yourAccessKey");
+conf.set("fs.s3a.secret.key", "yourSecretKey");
+conf.set("fs.s3a.impl", "org.apache.hadoop.fs.s3a.S3AFileSystem");
+
+FileSystem s3 = FileSystem.get(URI.create("s3a://your-bucket"), conf);
+ParquetReader reader = new ParquetReader(s3);
+```
