@@ -1,4 +1,4 @@
-## How to use the library.
+## How to use the library
 
 1. Instantiate a ParquetReader
 
